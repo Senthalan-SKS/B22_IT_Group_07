@@ -68,13 +68,54 @@ cypress/
 │
 ├── e2e/
 │   │
-│   ├── ui/
-│   │   ├── features/
-│   │   └── step_definitions/
+│   ├── common/
+│   │   ├── ui/
+│   │   │   ├── features/
+│   │   │   └── step_definitions/
+│   │   │
+│   │   └── api/
+│   │       ├── features/
+│   │       └── step_definitions/
 │   │
-│   └── api/
-│       ├── features/
-│       └── step_definitions/
+│   ├── category-management/
+│   │   ├── ui/
+│   │   │   ├── features/
+│   │   │   └── step_definitions/
+│   │   └── api/
+│   │       ├── features/
+│   │       └── step_definitions/
+│   │
+│   ├── plant-management/
+│   │   ├── ui/
+│   │   │   ├── features/
+│   │   │   └── step_definitions/
+│   │   └── api/
+│   │       ├── features/
+│   │       └── step_definitions/
+│   │
+│   ├── sales-management/
+│   │   ├── ui/
+│   │   │   ├── features/
+│   │   │   └── step_definitions/
+│   │   └── api/
+│   │       ├── features/
+│   │       └── step_definitions/
+│   │
+│   ├── user-management-dashboard/
+│   │   ├── ui/
+│   │   │   ├── features/
+│   │   │   └── step_definitions/
+│   │   └── api/
+│   │       ├── features/
+│   │       └── step_definitions/
+│   │
+│   └── plant-catalog/
+│       ├── ui/
+│       │   ├── features/
+│       │   └── step_definitions/
+│       └── api/
+│           ├── features/
+│           └── step_definitions/
 │
 ├── fixtures/
 │
@@ -89,7 +130,7 @@ README.md
 .gitignore
 ```
 
-### UI Testing
+## UI Testing
 
 The UI testing section contains browser-based automated tests, including:
 
@@ -99,9 +140,9 @@ The UI testing section contains browser-based automated tests, including:
 - Searching and filtering
 - User interface interactions
 
-### API Testing
+## API Testing
 
-The API testing section contains automated tests for backend endpoints, including:
+The API testing section is organized to support automated tests for backend endpoints, including:
 
 - HTTP request validation
 - Response status code verification
@@ -135,4 +176,4 @@ The project uses Cucumber's Given–When–Then structure to write readable test
 
 Cypress executes the automated tests, while Cucumber provides behaviour-driven test descriptions.
 
-Both UI and API test scenarios are maintained separately within the same project.
+Both UI and API test scenarios are maintained separately within the same project, organized according to the assigned application modules.
