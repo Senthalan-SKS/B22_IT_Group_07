@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Cypress generated files
+cypress/videos/
+cypress/screenshots/
+
+# Environment and sensitive files
+.env
+.env.*
+application.yml
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
