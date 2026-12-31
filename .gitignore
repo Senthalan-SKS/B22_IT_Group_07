@@ -4,6 +4,8 @@ node_modules/
 # Cypress generated files
 cypress/videos/
 cypress/screenshots/
+reports/*
+!reports/.gitkeep
 
 # Environment and sensitive files
 .env
