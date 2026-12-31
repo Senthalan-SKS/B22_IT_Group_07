@@ -1,6 +1,6 @@
 # B22 IT Group 07 – QA Automation Framework
 
-## 1. Project Overview
+## Project Overview
 
 This project is developed for **IS4600 – IT Quality Assurance**.
 
@@ -19,7 +19,7 @@ The framework supports:
 **BDD Framework:** Cucumber  
 **Programming Language:** JavaScript
 
-## 2. Technologies Used
+## Technologies Used
 
 - Node.js
 - npm
@@ -28,7 +28,7 @@ The framework supports:
 - Cucumber
 - ESBuild
 
-## 3. Prerequisites
+## Prerequisites
 
 Before running the tests, install:
 
@@ -36,7 +36,7 @@ Before running the tests, install:
 - Google Chrome
 - QA Training Application
 
-## 4. Installation
+## Installation
 
 Clone the repository:
 
@@ -56,7 +56,7 @@ Install the required dependencies:
 npm install
 ```
 
-## 5. Running the Application
+## Running the Application
 
 Start the QA Training Application before running the automated tests.
 
@@ -83,7 +83,7 @@ $env:CYPRESS_ADMIN_PASSWORD="your-password"
 
 Do not commit real passwords or sensitive information to GitHub.
 
-## 6. Running Automated Tests
+## Running Automated Tests
 
 ### Open Cypress Test Runner
 
@@ -107,7 +107,7 @@ To run the default Cypress command:
 npm run cy:run
 ```
 
-## 7. Project Structure
+## Project Structure
 
 ```text
 B22_IT_Group_07/
@@ -173,7 +173,7 @@ B22_IT_Group_07/
 
 Each application module has separate folders to keep the test files organised.
 
-## 8. Framework Design
+## Framework Design
 
 The framework uses reusable components to make test development and maintenance easier.
 
@@ -193,7 +193,7 @@ Cucumber feature files describe test scenarios using Gherkin. Step definitions c
 
 Reusable test data is stored in `cypress/fixtures/`. Shared configuration and helper functions are maintained separately.
 
-## 9. Git Workflow
+## Git Workflow
 
 All group members should follow these steps when working on their assigned modules:
 
@@ -205,17 +205,3 @@ All group members should follow these steps when working on their assigned modul
 6. Create a Pull Request to merge the changes into `main`.
 
 Avoid making direct commits to `main`.
-
-## 10. Current Implementation Status
-
-The initial automation framework has been configured.
-
-Currently implemented:
-- Cypress and Cucumber integration
-- Common folder structure for all application modules
-- Admin Login UI test scenario
-- Login Page Object
-- Reusable base API client
-- Centralised configuration and utility files
-
-Module-specific UI and API test cases will be added as development progresses.
