@@ -2,93 +2,112 @@
 
 ## 1. Project Overview
 
-This repository contains the **IS4600 – IT Quality Assurance** automated testing framework for the **QA Training Application**, built with **Cypress** and **Cucumber (BDD)** in JavaScript.
+This project is developed for **IS4600 – IT Quality Assurance**.
 
-The framework is structured as a layered test automation architecture supporting both **UI testing** (via the Page Object Model) and **API testing** (via reusable API client classes). Currently, the framework includes a working **Admin Login** UI scenario and the folder structure for all target application modules.
+It contains automated test cases for the QA Training Application using **Cypress, Cucumber, and JavaScript**.
 
-- **Group:** B22 IT Group 07
-- **Course:** IS4600 – IT Quality Assurance
-- **Application Under Test:** QA Training Application
-- **Automation Tool:** Cypress (`^16.7.0`)
-- **BDD Framework:** `@badeball/cypress-cucumber-preprocessor` (`^28.0.1`)
-- **Bundler:** `@bahmutov/cypress-esbuild-preprocessor` (`^2.2.8`)
+The framework supports:
+- UI testing
+- API testing
+- Behaviour-Driven Development (BDD)
+- Reusable test components
+- Test data management
+
+**Group:** B22 IT Group 07  
+**Application:** QA Training Application  
+**Automation Tool:** Cypress  
+**BDD Framework:** Cucumber  
+**Programming Language:** JavaScript
 
 ## 2. Technologies Used
 
-- **Node.js** & **npm**
-- **JavaScript (ES6+)**
-- **Cypress**
-- **Cucumber (`@badeball/cypress-cucumber-preprocessor`)**
-- **ESBuild (`@bahmutov/cypress-esbuild-preprocessor`)**
+- Node.js
+- npm
+- JavaScript
+- Cypress
+- Cucumber
+- ESBuild
 
 ## 3. Prerequisites
 
-Ensure the following are installed on your machine before running the framework:
+Before running the tests, install:
 
-- **Node.js** (LTS recommended) and **npm**
-- **Google Chrome** (or another Cypress-supported browser)
-- **QA Training Application** (running locally)
+- Node.js and npm
+- Google Chrome
+- QA Training Application
 
-## 4. Installation Instructions
+## 4. Installation
 
-1. Clone the repository:
+Clone the repository:
 
 ```bash
 git clone https://github.com/Senthalan-SKS/B22_IT_Group_07.git
 ```
 
-2. Navigate into the project directory:
+Navigate to the project folder:
 
 ```bash
 cd B22_IT_Group_07
 ```
 
-3. Install dependencies:
+Install the required dependencies:
 
 ```bash
 npm install
 ```
 
-## 5. Running the QA Training Application
+## 5. Running the Application
 
-Before executing automated tests, start the **QA Training Application** locally and verify it is accessible at:
+Start the QA Training Application before running the automated tests.
+
+Make sure the application is accessible at:
 
 ```text
 http://localhost:8080
 ```
 
-You can override the base URL or credentials without modifying tracked files using environment variables:
+If your application uses a different URL, you can configure it using an environment variable.
 
-```bash
-# Example (PowerShell)
+For PowerShell:
+
+```powershell
 $env:CYPRESS_BASE_URL="http://localhost:8080"
+```
+
+Admin credentials can also be configured using environment variables:
+
+```powershell
 $env:CYPRESS_ADMIN_USERNAME="admin"
 $env:CYPRESS_ADMIN_PASSWORD="your-password"
 ```
 
-## 6. Opening Cypress (Interactive Mode)
+Do not commit real passwords or sensitive information to GitHub.
 
-Launch the Cypress Test Runner UI:
+## 6. Running Automated Tests
+
+### Open Cypress Test Runner
 
 ```bash
 npm run cy:open
 ```
 
-## 7. Running Tests in Headless Mode
+This opens the Cypress interface, where you can select and run feature files.
 
-Execute all `.feature` files in headless mode:
+### Run Tests in Headless Mode
 
-```bash
-npm run cy:run
-```
-
-To run with a specific installed browser (e.g., Chrome):
+The following command runs the tests using Google Chrome:
 
 ```bash
 npx cypress run --browser chrome
 ```
 
-## 8. Project Folder Structure
+To run the default Cypress command:
+
+```bash
+npm run cy:run
+```
+
+## 7. Project Structure
 
 ```text
 B22_IT_Group_07/
@@ -96,24 +115,14 @@ B22_IT_Group_07/
 ├── cypress/
 │   ├── e2e/
 │   │   ├── common/
-│   │   │   ├── ui/
-│   │   │   │   ├── features/
-│   │   │   │   │   └── admin-login.feature
-│   │   │   │   └── step_definitions/
-│   │   │   │       └── admin-login.js
-│   │   │   └── api/
-│   │   │       ├── features/
-│   │   │       └── step_definitions/
 │   │   ├── category-management/
 │   │   ├── plant-management/
 │   │   ├── sales-management/
 │   │   ├── user-management-dashboard/
 │   │   └── plant-catalog/
-│   │       └── (each module contains ui/{features,step_definitions} & api/{features,step_definitions})
 │   │
 │   ├── pages/
 │   │   ├── common/
-│   │   │   └── LoginPage.js
 │   │   ├── category-management/
 │   │   ├── plant-management/
 │   │   ├── sales-management/
@@ -122,7 +131,6 @@ B22_IT_Group_07/
 │   │
 │   ├── api/
 │   │   ├── common/
-│   │   │   └── ApiClient.js
 │   │   ├── category-management/
 │   │   ├── plant-management/
 │   │   ├── sales-management/
@@ -135,19 +143,14 @@ B22_IT_Group_07/
 │   │   ├── plant-management/
 │   │   ├── sales-management/
 │   │   ├── user-management-dashboard/
-│   │   ├── plant-catalog/
-│   │   └── example.json
+│   │   └── plant-catalog/
 │   │
 │   └── support/
-│       ├── commands.js
-│       └── e2e.js
 │
 ├── config/
-│   └── testConfig.js
 ├── utils/
-│   ├── testData.js
-│   └── helpers.js
 ├── reports/
+│
 ├── cypress.config.js
 ├── package.json
 ├── package-lock.json
@@ -155,77 +158,64 @@ B22_IT_Group_07/
 └── .gitignore
 ```
 
-## 9. Architectural Layers
+### Folder Description
 
-The framework follows a 4-layer architecture:
+| Folder | Purpose |
+|---|---|
+| `e2e/` | Cucumber feature files and step definitions |
+| `pages/` | Page Object Model classes for UI testing |
+| `api/` | Reusable API client classes |
+| `fixtures/` | JSON files containing test data |
+| `support/` | Cypress support files and custom commands |
+| `config/` | Test configuration |
+| `utils/` | Shared helper functions |
+| `reports/` | Test report output |
 
-1. **Tests (`cypress/e2e/`)**: Gherkin `.feature` files and Cucumber step definitions (`step_definitions/*.js`). All test assertions live in this layer.
-2. **Page Objects & API Clients (`cypress/pages/`, `cypress/api/`)**: Encapsulate UI locators/interactions (`LoginPage.js`) and HTTP request wrappers (`ApiClient.js`) without embedding assertions.
-3. **Configuration, Data & Utilities (`config/`, `cypress/fixtures/`, `utils/`)**: Centralised URLs, timeouts, and environment overrides (`config/testConfig.js`), test data helpers (`utils/testData.js`), and shared utilities (`utils/helpers.js`).
-4. **Automation Tools (`cypress.config.js`, `cypress/support/`, `reports/`)**: Cypress runner, ESBuild + Cucumber preprocessor integration, failure screenshots, and report output directory.
+Each application module has separate folders to keep the test files organised.
 
-> **Current implementation status:** `LoginPage.js`, `ApiClient.js`, `config/testConfig.js`, `utils/`, and the `admin-login.feature` UI test are implemented. Module-specific page objects (`category-management`, `plant-management`, `sales-management`, `user-management-dashboard`, `plant-catalog`) and API tests currently contain directory placeholders (`.gitkeep`) and will be implemented as module endpoints and selectors are confirmed.
+## 8. Framework Design
 
-## 10. Creating and Using Feature Files
+The framework uses reusable components to make test development and maintenance easier.
 
-Place `.feature` files inside the relevant module's `ui/features/` or `api/features/` folder:
+**Page Object Model (POM)**
 
-```gherkin
-Feature: Admin Login
+Page objects are stored in `cypress/pages/`. They contain page selectors and reusable browser actions.
 
-  Scenario: Successful admin login
-    Given I open the admin login page
-    When I enter valid admin credentials
-    And I click the login button
-    Then I should see the admin dashboard
-```
+**API Client**
 
-For data-driven tests, use Cucumber `Scenario Outline` with an `Examples:` table.
+Reusable API request methods are stored in `cypress/api/`. They use Cypress `cy.request()` to communicate with application endpoints.
 
-Cypress discovers all `.feature` files via `specPattern: "cypress/e2e/**/*.feature"` in `cypress.config.js` and discovers step definitions via `"stepDefinitions": "cypress/e2e/**/step_definitions/**/*.js"` in `package.json`.
+**Feature Files and Step Definitions**
 
-## 11. Using Page Objects
+Cucumber feature files describe test scenarios using Gherkin. Step definitions connect those scenarios to Cypress automation code.
 
-Page objects live in `cypress/pages/<module>/`. Each page object encapsulates selectors and user actions:
+**Test Data**
 
-```javascript
-import LoginPage from "../../../../pages/common/LoginPage";
+Reusable test data is stored in `cypress/fixtures/`. Shared configuration and helper functions are maintained separately.
 
-Given("I open the admin login page", () => {
-  LoginPage.visit();
-});
-```
+## 9. Git Workflow
 
-Keep assertions (`cy.url().should(...)`, `expect(...)`) inside step definitions, not inside page object methods.
+All group members should follow these steps when working on their assigned modules:
 
-## 12. Using API Clients
+1. Update the local `main` branch.
+2. Create a separate feature branch for the assigned work.
+3. Implement and test the assigned test cases.
+4. Commit the changes with a meaningful commit message.
+5. Push the feature branch to GitHub.
+6. Create a Pull Request to merge the changes into `main`.
 
-The base `ApiClient` in `cypress/api/common/ApiClient.js` wraps `cy.request()` and returns the Cypress response chain so assertions remain in step definitions:
+Avoid making direct commits to `main`.
 
-```javascript
-import ApiClient from "../../../../api/common/ApiClient";
+## 10. Current Implementation Status
 
-When("I request the resource", () => {
-  ApiClient.get("/api/example").as("apiResponse");
-});
+The initial automation framework has been configured.
 
-Then("the response status should be 200", () => {
-  cy.get("@apiResponse").its("status").should("eq", 200);
-});
-```
+Currently implemented:
+- Cypress and Cucumber integration
+- Common folder structure for all application modules
+- Admin Login UI test scenario
+- Login Page Object
+- Reusable base API client
+- Centralised configuration and utility files
 
-Module-specific API clients (e.g., `CategoryApi.js`, `PlantApi.js`, `SalesApi.js`, `UserApi.js`, `PurchaseApi.js`) should be added under `cypress/api/<module>/` once their endpoints are verified.
-
-## 13. Organising Test Data
-
-- Store static JSON test data in `cypress/fixtures/<module>/` and load it with `cy.fixture("module/file.json")`.
-- Use `utils/testData.js` for environment-aware data helpers.
-- Use Cucumber `Scenario Outline` + `Examples` for data-driven scenarios.
-- Never commit real passwords, API tokens, or `.env` files.
-
-## 14. Git Branch and Pull Request Workflow
-
-1. Create a feature branch from `main` for your assigned module or task (do not commit directly to `main`).
-2. Keep each test independent and verify locally before pushing.
-3. Open a Pull Request into `main` for peer review.
-4. Generated artifacts (`cypress/screenshots/`, `cypress/videos/`, `reports/*` except `.gitkeep`) are excluded via `.gitignore`.
+Module-specific UI and API test cases will be added as development progresses.
