@@ -20,7 +20,11 @@ const getEnvVar = (name, defaultValue) => {
 const testConfig = {
   environment: getEnvVar("TEST_ENV", "local"),
   baseUrl: getEnvVar("CYPRESS_BASE_URL", "http://localhost:8080"),
-  apiBaseUrl: getEnvVar("API_BASE_URL", "http://localhost:8080"),
+  // In the browser, always call the API on the same server as the UI.
+  apiBaseUrl:
+    typeof Cypress !== "undefined"
+      ? Cypress.config("baseUrl")
+      : getEnvVar("CYPRESS_BASE_URL", "http://localhost:8080"),
   routes: {
     adminLogin: "/admin",
   },

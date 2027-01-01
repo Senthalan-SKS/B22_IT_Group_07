@@ -4,6 +4,7 @@ node_modules/
 # Cypress generated files
 cypress/videos/
 cypress/screenshots/
+cypress/downloads/
 reports/*
 !reports/.gitkeep
 

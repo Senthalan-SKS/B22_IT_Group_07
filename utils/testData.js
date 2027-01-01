@@ -9,3 +9,14 @@ export function getAdminCredentials() {
     password: env.ADMIN_PASSWORD || "Admin@123",
   }));
 }
+
+/**
+ * Yields the login of the default client account.
+ * Override via CYPRESS_CLIENT_USERNAME and CYPRESS_CLIENT_PASSWORD.
+ */
+export function getClientCredentials() {
+  return cy.env(["CLIENT_USERNAME", "CLIENT_PASSWORD"]).then((env = {}) => ({
+    username: env.CLIENT_USERNAME || "user",
+    password: env.CLIENT_PASSWORD || "User@123",
+  }));
+}

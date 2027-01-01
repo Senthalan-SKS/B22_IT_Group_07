@@ -5,7 +5,12 @@
   "main": "index.js",
   "scripts": {
     "cy:open": "cypress open",
-    "cy:run": "cypress run"
+    "cy:run": "cypress run",
+    "check:setup": "node utils/checkSetup.js",
+    "test:api": "cypress run --browser chrome --expose \"tags=@api\"",
+    "test:ui": "cypress run --browser chrome --expose \"tags=@ui\"",
+    "test:bugs": "cypress run --browser chrome --expose \"tags=@bug-report\"",
+    "test:regression": "cypress run --browser chrome --expose \"tags=not @known-bug and not @needs-review\""
   },
   "keywords": [
     "QA",
@@ -16,11 +21,21 @@
   "author": "Group 7",
   "license": "ISC",
   "cypress-cucumber-preprocessor": {
-    "stepDefinitions": "cypress/e2e/**/step_definitions/**/*.js"
+    "stepDefinitions": [
+      "cypress/e2e/[filepart]/step_definitions/**/*.js",
+      "cypress/e2e/common/**/step_definitions/**/*.js"
+    ],
+    "filterSpecs": true,
+    "omitFiltered": true,
+    "html": {
+      "enabled": true,
+      "output": "reports/cucumber-report.html"
+    }
   },
   "devDependencies": {
     "@badeball/cypress-cucumber-preprocessor": "^28.0.1",
     "@bahmutov/cypress-esbuild-preprocessor": "^2.2.8",
-    "cypress": "^16.7.0"
+    "cypress": "^16.7.0",
+    "mysql2": "^3.27.0"
   }
 }

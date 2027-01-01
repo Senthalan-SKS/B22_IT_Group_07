@@ -32,9 +32,10 @@ The framework supports:
 
 Before running the tests, install:
 
-- Node.js and npm
+- Node.js 22 or 24, and npm
 - Google Chrome
-- QA Training Application
+- Java 21 and MySQL 8
+- QA Training Application (Task 3 version)
 
 ## Installation
 
@@ -58,54 +59,64 @@ npm install
 
 ## Running the Application
 
-Start the QA Training Application before running the automated tests.
+The tests erase all data before every scenario, so they use their own database, `qa_training_app_auto`.
+They refuse to run on a database whose name does not end in `_auto`. Your manual data in `qa_training_app` is safe.
 
-Make sure the application is accessible at:
+Once: run `config/setup-database.sql` in MySQL Workbench as root.
 
-```text
-http://localhost:8080
+Before testing: start the app on that database, in the folder that holds `qa-training-app.jar`:
+
+```bash
+java -jar qa-training-app.jar "--spring.datasource.url=jdbc:mysql://localhost:3306/qa_training_app_auto?serverTimezone=UTC"
 ```
 
-If your application uses a different URL, you can configure it using an environment variable.
+Check that everything is ready, in the project folder:
 
-For PowerShell:
-
-```powershell
-$env:CYPRESS_BASE_URL="http://localhost:8080"
+```bash
+npm run check:setup
 ```
 
-Admin credentials can also be configured using environment variables:
+If your laptop uses other values, set them in the terminal before running the tests. Command Prompt examples:
 
-```powershell
-$env:CYPRESS_ADMIN_USERNAME="admin"
-$env:CYPRESS_ADMIN_PASSWORD="your-password"
+```bat
+set CYPRESS_BASE_URL=http://localhost:8081
+set DB_PORT=3307
+set DB_PASSWORD=your-password
 ```
 
 Do not commit real passwords or sensitive information to GitHub.
 
 ## Running Automated Tests
 
-### Open Cypress Test Runner
+| What | Command |
+|---|---|
+| One test case | `npx cypress run --browser chrome --expose "tags=@UI_M02_005"` |
+| One bug | `npx cypress run --browser chrome --expose "tags=@BUG-010"` |
+| One member's tests | `npx cypress run --browser chrome --expose "tags=@225027B"` |
+| All bug report tests | `npm run test:bugs` |
+| Only tests that should pass | `npm run test:regression` |
+| Everything | `npx cypress run --browser chrome` |
+| Demo, slow and visible | `npx cypress run --browser chrome --headed --expose "tags=@UI_M02_005,pauseMs=1000"` |
+| Cypress window | `npm run cy:open` |
 
-```bash
-npm run cy:open
-```
+The report is `reports/cucumber-report.html`. Screenshots of failures are in `cypress/screenshots`.
 
-This opens the Cypress interface, where you can select and run feature files.
+## Modules and Owners
 
-### Run Tests in Headless Mode
+| Module | Folder in `cypress/e2e` | Member | Test cases | Bugs |
+|---|---|---|---|---|
+| M1 Access control | `common` | 225008T | 35 | 019, 020 |
+| M2 Categories | `category-management` | 225027B | 50 | 010 to 014 |
+| M3 Plants | `plant-management` | 225104J | 60 | 003 to 007 |
+| M4 Sales | `sales-management` | 225046G | 60 | 001, 002 |
+| M5 Users and Dashboard | `user-management-dashboard` | 225065M | 31 | 008, 009 |
+| M6 Client App | `plant-catalog` | 225009X | 55 | 015 to 018 |
 
-The following command runs the tests using Google Chrome:
+Tags: `@known-bug` fails now because of a reported bug. `@needs-review` fails now and the group has to decide why.
+Bug tests check the correct behaviour, so they fail until the bug is fixed.
 
-```bash
-npx cypress run --browser chrome
-```
-
-To run the default Cypress command:
-
-```bash
-npm run cy:run
-```
+Step definitions: a module sees its own steps and the steps in `common`. Put a step in `common` if more than one
+module uses it. Never write the same step text twice.
 
 ## Project Structure
 
@@ -167,8 +178,8 @@ B22_IT_Group_07/
 | `api/` | Reusable API client classes |
 | `fixtures/` | JSON files containing test data |
 | `support/` | Cypress support files and custom commands |
-| `config/` | Test configuration |
-| `utils/` | Shared helper functions |
+| `config/` | Test and database configuration |
+| `utils/` | Shared helpers, test data, database reset |
 | `reports/` | Test report output |
 
 Each application module has separate folders to keep the test files organised.
