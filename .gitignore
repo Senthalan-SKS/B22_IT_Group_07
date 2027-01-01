@@ -19,3 +19,7 @@ application.yml
 # OS files
 .DS_Store
 Thumbs.db
+
+# Allure generated reports
+allure-results/
+allure-report/
