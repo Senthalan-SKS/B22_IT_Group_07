@@ -16,7 +16,7 @@ pipeline {
 
         stage('Run Regression Tests') {
             steps {
-                bat 'npm run test:regression'
+                bat 'npx cypress run --browser chrome'
             }
         }
     }
