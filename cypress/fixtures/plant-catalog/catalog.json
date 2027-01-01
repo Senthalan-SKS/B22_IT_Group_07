@@ -1,0 +1,25 @@
+{
+  "categories": [
+    {"name": "Indoor", "parent": ""},
+    {"name": "Outdoor", "parent": ""},
+    {"name": "Foliage", "parent": "Indoor"},
+    {"name": "Succulent", "parent": "Indoor"},
+    {"name": "Shrubs", "parent": "Outdoor"}
+  ],
+  "plants": [
+    {"name": "Aloe Vera", "category": "Succulent", "price": "5.00", "quantity": 5},
+    {"name": "Buy Test Plant", "category": "Foliage", "price": "20.00", "quantity": 10},
+    {"name": "Concurrent Plant", "category": "Foliage", "price": "4.50", "quantity": 1},
+    {"name": "Filler Plant 01", "category": "Shrubs", "price": "3.00", "quantity": 10},
+    {"name": "Filler Plant 02", "category": "Shrubs", "price": "3.00", "quantity": 10},
+    {"name": "Filler Plant 03", "category": "Shrubs", "price": "3.00", "quantity": 10},
+    {"name": "Filler Plant 04", "category": "Shrubs", "price": "3.00", "quantity": 10},
+    {"name": "Filler Plant 05", "category": "Shrubs", "price": "3.00", "quantity": 10},
+    {"name": "Jade Plant", "category": "Succulent", "price": "7.50", "quantity": 1},
+    {"name": "Last Item Plant", "category": "Foliage", "price": "9.99", "quantity": 1},
+    {"name": "Peace Lily", "category": "Foliage", "price": "12.50", "quantity": 20},
+    {"name": "Rose Bush", "category": "Shrubs", "price": "8.00", "quantity": 0},
+    {"name": "Snake Plant", "category": "Foliage", "price": "15.00", "quantity": 4},
+    {"name": "Stale Stock Plant", "category": "Succulent", "price": "6.00", "quantity": 3}
+  ]
+}
